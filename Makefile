@@ -45,7 +45,7 @@ infra-test:
 observe:
 	sh scripts/observe.sh
 workflow-lint:
-	docker run --rm --cpus 1 --memory 128m --memory-swap 128m -v "$(CURDIR):/repo:ro" -w /repo rhysd/actionlint:1.7.12 -no-color -ignore 'unexpected key "queue" for "concurrency" section' .github/workflows/checks.yml .github/workflows/release.yml
+	docker run --rm --cpus 1 --memory 128m --memory-swap 128m -v "$(CURDIR):/repo:ro" -w /repo rhysd/actionlint:1.7.12 -no-color -ignore 'unexpected key "queue" for "concurrency" section' .github/workflows/*.yml
 
 # Docker creates missing bind-mount parents as root. Keep the parent owned by
 # the caller so fresh checkouts can also create the host-side E2E control files.
