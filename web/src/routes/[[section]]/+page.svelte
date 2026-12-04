@@ -431,12 +431,12 @@
   }
 </script>
 
-<svelte:head
-  ><title>{t.brand} - Tendstead</title><meta
+<svelte:head>
+  <title>{t.brand} - Tendstead</title><meta
     name="description"
     content={t.subtitle}
-  /></svelte:head
->
+  />
+</svelte:head>
 <div class="shopping-shell">
   <AppShell
     brand={t.brand}
@@ -448,8 +448,8 @@
     onNavigate={navigate}
   >
     {#snippet pageActions()}
-      <label class="language"
-        ><span class="sr-only">{t.language}</span><select
+      <label class="language">
+        <span class="sr-only">{t.language}</span><select
           aria-label={t.language}
           value={lang}
           on:change={(e) => {
@@ -457,24 +457,27 @@
             document.documentElement.lang = lang;
             prefs();
           }}
-          ><option value="en">EN</option><option value="de">DE</option></select
-        ></label
-      >
+        >
+          <option value="en">EN</option><option value="de">DE</option>
+        </select>
+      </label>
     {/snippet}
     <div class="app">
       <div class="status-line">
-        <span data-testid="sync-status" class="status {displayStatus}"
-          ><i></i>{displayStatus === 'synced'
+        <span data-testid="sync-status" class="status {displayStatus}">
+          <i></i>{displayStatus === 'synced'
             ? t.synced
             : displayStatus === 'saving'
               ? t.saving
               : displayStatus === 'attention'
                 ? t.attention
-                : `${t.offline} · ${pending.length} ${t.pending}`}</span
-        >{#if status === 'offline' && ready}<button
+                : `${t.offline} · ${pending.length} ${t.pending}`}
+        </span>{#if status === 'offline' && ready}<button
             class="text-button"
-            on:click={() => sync?.reconcile()}>{t.retry}</button
-          >{/if}
+            on:click={() => sync?.reconcile()}
+          >
+            {t.retry}
+          </button>{/if}
       </div>
       {#if notification}<div
           class="notice"
@@ -484,8 +487,10 @@
           <span>{notification}</span><button
             class="icon-button"
             aria-label={t.done}
-            on:click={() => (notification = '')}>×</button
+            on:click={() => (notification = '')}
           >
+            ×
+          </button>
         </div>{/if}
       {#if error}<div class="error" role="alert">{error}</div>{/if}
       {#if conflict}<section class="conflict" aria-label={t.conflict}>
@@ -507,9 +512,12 @@
             </div>
           </div>
           <div class="actions">
-            <button class="secondary" on:click={() => resolveConflict('server')}
-              >{t.keepCurrent}</button
-            >{#if duplicateConflict}<button
+            <button
+              class="secondary"
+              on:click={() => resolveConflict('server')}
+            >
+              {t.keepCurrent}
+            </button>{#if duplicateConflict}<button
                 class="primary"
                 disabled={!connected}
                 on:click={async () => {
@@ -519,12 +527,17 @@
                   } catch {
                     error = t.storage;
                   }
-                }}>{t.use} {duplicateConflict.name}</button
-              >{:else if conflict.op.kind !== 'finish' && !removed}<button
+                }}
+              >
+                {t.use}
+                {duplicateConflict.name}
+              </button>{:else if conflict.op.kind !== 'finish' && !removed}<button
                 class="primary"
                 disabled={!connected}
-                on:click={() => resolveConflict('mine')}>{t.keepMine}</button
-              >{:else if removed}<button
+                on:click={() => resolveConflict('mine')}
+              >
+                {t.keepMine}
+              </button>{:else if removed}<button
                 class="primary"
                 disabled={!connected}
                 on:click={async () => {
@@ -534,8 +547,10 @@
                   } catch {
                     error = t.storage;
                   }
-                }}>{t.restore}</button
-              >{/if}
+                }}
+              >
+                {t.restore}
+              </button>{/if}
           </div>
         </section>{/if}
       {#if !ready}<p class="empty">{t.loading}</p>{:else if !view}<div
@@ -552,38 +567,46 @@
               aria-label={shopping ? t.back : t.go}
               class={shopping ? 'secondary' : 'primary'}
               on:click={switchMode}
-              >{shopping ? '← ' + t.back : t.go + ' →'}</button
-            >{#if shopping}<button
+            >
+              {shopping ? '← ' + t.back : t.go + ' →'}
+            </button>{#if shopping}<button
                 class="primary"
                 disabled={busy ||
                   (finishConfirm &&
                     (status === 'attention' || status === 'offline'))}
-                on:click={finish}>{t.finish}</button
-              >{/if}
+                on:click={finish}
+              >
+                {t.finish}
+              </button>{/if}
           </div>
         </section>
         {#if finishConfirm}<div class="finish-info" role="status">
             <p>{t.finishInfo}</p>
-            <button class="text-button" on:click={() => (finishConfirm = false)}
-              >{t.cancel}</button
+            <button
+              class="text-button"
+              on:click={() => (finishConfirm = false)}
             >
+              {t.cancel}
+            </button>
           </div>{/if}
         <div class="list-toolbar">
-          <label class="layout"
-            ><span>{t.layout}</span><select
+          <label class="layout">
+            <span>{t.layout}</span><select
               aria-label={t.layout}
               value={layout?.id}
               on:change={(e) => chooseLayout(e.currentTarget.value)}
-              >{#each view.layouts as l (l.id)}<option value={l.id}
-                  >{l.name}</option
-                >{/each}</select
-            ></label
-          ><button
+            >
+              {#each view.layouts as l (l.id)}<option value={l.id}>
+                  {l.name}
+                </option>{/each}
+            </select>
+          </label><button
             class="text-button"
             aria-pressed={arrange}
             on:click={() => (arrange = !arrange)}
-            >{arrange ? t.done : t.arrange}</button
           >
+            {arrange ? t.done : t.arrange}
+          </button>
         </div>
         {#if visible.length}<ul class="items">
             {#if shopping && !arrange}
@@ -602,9 +625,10 @@
                         };
                         prefs();
                       }}
-                      ><span aria-hidden="true"
-                        >{categoryExpanded[entry.category] ? '▾' : '▸'}</span
-                      >
+                    >
+                      <span aria-hidden="true">
+                        {categoryExpanded[entry.category] ? '▾' : '▸'}
+                      </span>
                       {t[
                         categoryDefinitions.find(
                           (c) => c.id === entry.category,
@@ -656,9 +680,9 @@
                 />{/each}
             {/if}
           </ul>{:else}<div class="empty">
-            <span class="empty-icon" aria-hidden="true"
-              >{shopping ? '✓' : '＋'}</span
-            >
+            <span class="empty-icon" aria-hidden="true">
+              {shopping ? '✓' : '＋'}
+            </span>
             <h2>{shopping ? t.nothingNeeded : t.empty}</h2>
             <p>{shopping ? t.nothingHint : t.emptyHint}</p>
             {#if !shopping}<button
@@ -666,8 +690,10 @@
                 on:click={() =>
                   goto(resolve('/[[section]]', { section: 'edit' }), {
                     reset: false,
-                  })}>{t.edit}</button
-              >{/if}
+                  })}
+              >
+                {t.edit}
+              </button>{/if}
           </div>{/if}
         {#if shopping && cart.length}<details class="cart">
             <summary>{t.inCart} · {cart.length}</summary>
@@ -689,21 +715,23 @@
           on:click={() => {
             addOpen = !addOpen;
             duplicate = undefined;
-          }}>{addOpen ? t.cancel : '+ ' + t.addOne}</button
+          }}
         >
+          {addOpen ? t.cancel : '+ ' + t.addOne}
+        </button>
         {#if addOpen}<form
             class="panel"
             on:submit|preventDefault={() => addItem(false)}
           >
-            <label
-              >{t.name}<input
+            <label>
+              {t.name}<input
                 aria-label={t.name}
                 bind:value={newName}
                 maxlength="240"
                 required
                 autocomplete="off"
-              /></label
-            >
+              />
+            </label>
             <div class="item-options">
               <Checkbox
                 boxed
@@ -723,20 +751,23 @@
                 onChange={(v) => (newCategory = v)}
               />
             </div>
-            {#if newTags}<label
-                >{t.tagLabels}<input
+            {#if newTags}<label>
+                {t.tagLabels}<input
                   aria-label={t.tagLabels}
                   bind:value={newTagLabels}
                   autocomplete="off"
-                /></label
-              ><small>{t.tagHint}</small>{/if}<button
+                />
+              </label><small>{t.tagHint}</small>{/if}<button
               class="primary"
-              disabled={busy}>{t.add}</button
-            >{#if duplicate}<div role="status">
+              disabled={busy}
+            >
+              {t.add}
+            </button>{#if duplicate}<div role="status">
                 <p>{t.duplicate}</p>
-                <button type="button" class="secondary" on:click={useExisting}
-                  >{t.use} {duplicate.name}</button
-                >
+                <button type="button" class="secondary" on:click={useExisting}>
+                  {t.use}
+                  {duplicate.name}
+                </button>
               </div>{/if}
           </form>{/if}
       {:else if tab === 'edit'}
@@ -747,16 +778,16 @@
         </section>
         {#if !canEdit}<p class="finish-info">{t.connectRequired}</p>{/if}
         <form class="panel" on:submit|preventDefault={() => addItem(true)}>
-          <label
-            >{t.name}<input
+          <label>
+            {t.name}<input
               aria-label={t.name}
               bind:value={newName}
               disabled={!canEdit}
               maxlength="240"
               required
               autocomplete="off"
-            /></label
-          >
+            />
+          </label>
           <div class="item-options">
             <Checkbox
               boxed
@@ -779,27 +810,30 @@
               onChange={(v) => (newCategory = v)}
             />
           </div>
-          {#if newTags}<label
-              >{t.tagLabels}<input
+          {#if newTags}<label>
+              {t.tagLabels}<input
                 aria-label={t.tagLabels}
                 bind:value={newTagLabels}
                 disabled={!canEdit}
                 autocomplete="off"
-              /></label
-            ><small>{t.tagHint}</small>{/if}<button
+              />
+            </label><small>{t.tagHint}</small>{/if}<button
             class="primary"
-            disabled={!canEdit}>{t.add}</button
-          >{#if duplicate}<div role="status">
+            disabled={!canEdit}
+          >
+            {t.add}
+          </button>{#if duplicate}<div role="status">
               <p>{t.duplicate}</p>
-              <button type="button" class="secondary" on:click={useExisting}
-                >{t.use} {duplicate.name}</button
-              >
+              <button type="button" class="secondary" on:click={useExisting}>
+                {t.use}
+                {duplicate.name}
+              </button>
             </div>{/if}
         </form>
         <div class="edit-items">
           {#each view.items as item (item.id)}<section class="panel edit-item">
-              <label
-                >{t.name}<input
+              <label>
+                {t.name}<input
                   aria-label={`${t.rename} ${item.name}`}
                   value={item.name}
                   disabled={!canEdit}
@@ -808,8 +842,8 @@
                   on:keydown={(e) => {
                     if (e.key === 'Enter') e.currentTarget.blur();
                   }}
-                /></label
-              >
+                />
+              </label>
               <div class="item-options">
                 <Checkbox
                   boxed
@@ -833,8 +867,8 @@
                   onChange={(v) => edit(item, 'category', v)}
                 />
               </div>
-              {#if item.showTags}<label
-                  >{t.tagLabels}<input
+              {#if item.showTags}<label>
+                  {t.tagLabels}<input
                     aria-label={`${t.tagLabels} ${t.for} ${item.name}`}
                     value={item.tags.join(' ')}
                     disabled={!canEdit}
@@ -847,15 +881,17 @@
                           .filter(Boolean)
                           .sort(),
                       )}
-                  /></label
-                >{/if}
+                  />
+                </label>{/if}
               <div class="edit-foot">
                 {#if !item.reusable}<small>{t.oneTime}</small>{/if}<button
                   class="danger text-button"
                   disabled={!canEdit}
                   aria-label={`${t.delete} ${item.name}`}
-                  on:click={() => deleteItem(item)}>{t.delete}</button
+                  on:click={() => deleteItem(item)}
                 >
+                  {t.delete}
+                </button>
               </div>
             </section>{/each}
         </div>
@@ -863,8 +899,9 @@
           class="secondary wide"
           aria-expanded={layoutsOpen}
           on:click={() => (layoutsOpen = !layoutsOpen)}
-          >{t.manageLayouts}</button
-        >{#if layoutsOpen}<section class="panel layouts">
+        >
+          {t.manageLayouts}
+        </button>{#if layoutsOpen}<section class="panel layouts">
             <form
               on:submit|preventDefault={async () => {
                 if (
@@ -876,17 +913,17 @@
                   newLayout = '';
               }}
             >
-              <label
-                >{t.newLayout}<input
+              <label>
+                {t.newLayout}<input
                   aria-label={t.layoutName}
                   bind:value={newLayout}
                   disabled={!canEdit}
                   required
                   maxlength="240"
-                /></label
-              ><button class="primary" disabled={!canEdit}
-                >{t.createLayout}</button
-              >
+                />
+              </label><button class="primary" disabled={!canEdit}>
+                {t.createLayout}
+              </button>
             </form>
             {#each view.layouts as l (l.id)}<div class="layout-edit">
                 <input
@@ -913,8 +950,10 @@
                     write(
                       { kind: 'layout_delete', layoutId: l.id, base: l },
                       true,
-                    )}>{t.delete}</button
+                    )}
                 >
+                  {t.delete}
+                </button>
               </div>{/each}
           </section>{/if}
       {:else}
@@ -937,17 +976,19 @@
             </h2>
             <ul>
               {#each trip.items as item (item.name)}<li>
-                  <span
-                    >{#if item.counter}<b>{item.count} ×</b>
-                    {/if}<span>{item.name}</span
-                    >{#if item.selectedTags.length}<small
-                        >{item.selectedTags.join(' · ')}</small
-                      >{/if}</span
-                  ><span class:carried={item.carriedOver} class="history-status"
-                    >{item.purchased
-                      ? '✓ ' + t.purchased
-                      : '↗ ' + t.carried}</span
+                  <span>
+                    {#if item.counter}<b>{item.count} ×</b>
+                    {/if}<span>
+                      {item.name}
+                    </span>{#if item.selectedTags.length}<small>
+                        {item.selectedTags.join(' · ')}
+                      </small>{/if}
+                  </span><span
+                    class:carried={item.carriedOver}
+                    class="history-status"
                   >
+                    {item.purchased ? '✓ ' + t.purchased : '↗ ' + t.carried}
+                  </span>
                 </li>{/each}
             </ul>
           </article>{/each}

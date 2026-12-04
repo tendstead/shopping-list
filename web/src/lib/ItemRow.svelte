@@ -58,8 +58,9 @@
         onChange={(value) => change('needed', value)}
       />{/if}
     <div class="name">
-      <span>{item.name}</span>{#if !item.reusable}<small>{t.oneTime}</small
-        >{/if}
+      <span>{item.name}</span>{#if !item.reusable}<small>
+          {t.oneTime}
+        </small>{/if}
       {#if item.showTags}<div class="tags">
           {#each item.tags as tag (tag)}<button
               type="button"
@@ -72,8 +73,10 @@
                   return selected.includes(tag)
                     ? selected.filter((v) => v !== tag)
                     : [...selected, tag].sort();
-                })}>{tag}</button
-            >{/each}
+                })}
+            >
+              {tag}
+            </button>{/each}
         </div>{/if}
     </div>
     {#if item.counter}<div class="counter">
@@ -84,15 +87,19 @@
           on:click={() =>
             change('count', (current: unknown) =>
               Math.max(0, Number(current) - 1),
-            )}>−</button
-        ><output aria-label={`${t.count} ${item.name}`}>{item.count}</output
-        ><button
+            )}
+        >
+          −
+        </button><output aria-label={`${t.count} ${item.name}`}>
+          {item.count}
+        </output><button
           type="button"
           aria-label={`${t.increase} ${item.name}`}
           on:click={() =>
             change('count', (current: unknown) => Number(current) + 1)}
-          >+</button
         >
+          +
+        </button>
       </div>{/if}
   </div>
   {#if arrange}<div class="order">
@@ -108,18 +115,24 @@
         on:pointercancel={() => {
           pointerStart = null;
           dragging = false;
-        }}>⠿</button
-      ><button
+        }}
+      >
+        ⠿
+      </button><button
         type="button"
         disabled={!canUp}
         aria-label={`${t.move} ${item.name} ${t.up}`}
-        on:click={() => move(-1)}>↑</button
-      ><button
+        on:click={() => move(-1)}
+      >
+        ↑
+      </button><button
         type="button"
         disabled={!canDown}
         aria-label={`${t.move} ${item.name} ${t.down}`}
-        on:click={() => move(1)}>↓</button
+        on:click={() => move(1)}
       >
+        ↓
+      </button>
     </div>{/if}
 </li>
 

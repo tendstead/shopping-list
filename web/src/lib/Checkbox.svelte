@@ -30,9 +30,11 @@
   class:boxed
   class:compact
   class:active={checked}
-  ><span class="box" aria-hidden="true">{checked ? '✓' : ''}</span
-  >{#if !compact}<span>{text ?? label}</span>{/if}</button
 >
+  <span class="box" aria-hidden="true">
+    {checked ? '✓' : ''}
+  </span>{#if !compact}<span>{text ?? label}</span>{/if}
+</button>
 
 <style>
   button {

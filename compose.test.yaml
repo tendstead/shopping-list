@@ -55,7 +55,7 @@ services:
     cpus: 2
     mem_limit: 4g
     memswap_limit: 4g
-    image: mcr.microsoft.com/playwright:v1.65.1-noble
+    image: mcr.microsoft.com/playwright:v1.65.2-noble
     working_dir: /app/web
     volumes: [".:/app", "e2e-node:/app/web/node_modules", "tls-data:/certs:ro", "./.implementation/cache/npm:/root/.npm/_cacache"]
     environment: {BASE_URL: "https://shopping.test", CI: "true"}
