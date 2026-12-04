@@ -110,7 +110,10 @@ test('secure shell reopens offline and retains pending changes through reload', 
     await origin('online');
   }
 
-  await synced(page);
+  // A request started while the origin was down can time out before sync retries.
+  await expect(page.getByTestId('sync-status')).toHaveText('Synced', {
+    timeout: 20000,
+  });
   expect((await state(page)).items.find((i) => i.id === spiceID)).toMatchObject(
     { category: 'spices', purchased: true },
   );
