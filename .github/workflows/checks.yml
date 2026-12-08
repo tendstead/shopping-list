@@ -35,7 +35,7 @@ jobs:
         run: make vet
       - name: Vulnerability audits
         run: make vuln
-      - name: Unit, release and test-infrastructure tests
+      - name: Unit and test-infrastructure tests
         run: make test
       - name: PostgreSQL and HTTP integration tests
         run: make service-test

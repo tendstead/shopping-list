@@ -9,7 +9,7 @@ make e2e           # mobile Chromium + WebKit through an isolated HTTPS proxy
 make observe       # app memory/CPU observations with idle SSE and editing
 ```
 
-Other targets: `dependency-check`, `fmt-check`, `lint`, `vet`, `vuln`, `test`, `release-test`, `infra-test`, `build`,
+Other targets: `dependency-check`, `fmt-check`, `lint`, `vet`, `vuln`, `test`, `infra-test`, `build`,
 `up`, `down`, `logs`, and `workflow-lint`. Test Compose projects use unique names,
 keep their database in tmpfs, and clean up their own containers and volumes.
 Deployment's `postgres-data` volume is not used by tests. Disposable Go module,

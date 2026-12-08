@@ -8,7 +8,7 @@ Together is a shared household shopping list with a Go backend, PostgreSQL, and 
 - `internal/domain/`: shopping rules; `internal/store/`: persistence and SQL migrations; `internal/httpapi/`: HTTP API and SSE notifications.
 - `web/src/`: routes, reusable components, synchronization logic, and service worker; `web/static/`: icons and manifest.
 - `web/tests/`: browser acceptance tests. Go tests live beside their packages; frontend unit tests live beside source files.
-- `scripts/`: release and container tooling; `docs/`: API, deployment, release, and verification references.
+- `scripts/`: test and container tooling; `docs/`: API, deployment, release, and verification references.
 
 ## Build, Test, and Development Commands
 
@@ -18,7 +18,7 @@ Build tools run in Docker containers.
 - `make down`: stop services while retaining database storage.
 - `make deps`: install frontend dependencies and tidy Go modules.
 - `make fmt`: format Go and frontend files.
-- `make test`: run Go tests with race detection, Vitest, and release-script tests.
+- `make test`: run Go tests with race detection, Vitest, and test-infrastructure tests.
 - `make service-test`: exercise PostgreSQL transactions and HTTP behavior against an isolated database.
 - `make e2e`: run mobile Chromium and WebKit scenarios through HTTPS.
 - `make build`: build the Linux AMD64 production image.
