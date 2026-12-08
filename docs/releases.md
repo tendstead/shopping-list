@@ -49,9 +49,10 @@ Release runs are serialized without canceling a running release. GitHub's defaul
 concurrency behavior retains only one pending run; a newer dispatch can replace a
 pending one. Avoid queuing releases and rerun canceled requests when needed.
 Atomic tag creation also prevents version collisions. If an image already exists,
-its OCI source/revision/version annotations must match before it is reused; lookup
-errors other than an explicit registry 404 abort publication. An existing matching
-image is never rebuilt. Existing mismatched GitHub releases cause failure.
+its OCI source/revision/version annotations must match before it is reused.
+Transient API failures and delayed registry visibility are retried within a
+bounded window. An existing matching image is never rebuilt. Existing mismatched
+GitHub releases cause failure.
 
 Git tags, registry pushes and GitHub releases are separate operations; a failed run
 can leave a tag or image without a release. A GitHub release is created only after
@@ -62,15 +63,11 @@ Publishing never restarts the application or changes its database.
 
 ## Reuse and validation
 
-The workflow and `scripts/release.mjs` are repository-local and derive identity
-from GitHub's context. To adopt them in another Tendstead repository, copy both,
-provide an equivalent project verification command, and adjust the Dockerfile or
-platform deliberately. There is no dependency on a separate automation repository.
-The current platform is AMD64, matching this repository's existing build target.
+The release workflow pins the shared [Tendstead GHCR Action](https://github.com/tendstead/build-tools)
+to a commit SHA. The Action derives release identity from this repository's
+workflow context and builds for Linux AMD64. Update its pin through a reviewed PR.
 
-`make release-test` exercises version increments, dispatch guards, concurrent
-allocation, failed-publication ordering, reruns, API handling and registry reuse.
-`make workflow-lint` validates workflow syntax. `make check` includes these checks
-and the application suite. Tests do not publish images or create tags remotely.
-Live GHCR permissions and the first publication require a real manual release
-from the default branch after merge.
+The shared Action's CI covers version allocation, retries, reruns, and registry
+verification. `make check` runs the application suite and `make workflow-lint`
+validates the local workflow. A manual release from the default branch verifies
+live GHCR publishing.

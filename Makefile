@@ -1,5 +1,5 @@
 TOOLS = docker compose -p shopping-tools -f compose.tools.yaml
-.PHONY: deps fmt fmt-check lint vet vuln test service-test e2e build up down logs check release-test dependency-check infra-test cache-dirs
+.PHONY: deps fmt fmt-check lint vet vuln test service-test e2e build up down logs check dependency-check infra-test cache-dirs
 deps:
 	$(TOOLS) run --rm go go mod tidy
 	$(TOOLS) run --rm frontend npm ci --prefer-offline --no-audit --no-fund
@@ -22,7 +22,6 @@ vuln:
 test:
 	$(TOOLS) run --rm go go test -race -count=1 ./...
 	$(TOOLS) run --rm frontend npm test
-	$(MAKE) release-test
 	$(MAKE) infra-test
 service-test:
 	sh scripts/test-containers.sh service
@@ -37,8 +36,6 @@ down:
 logs:
 	docker compose logs -f --tail=100
 check: dependency-check fmt-check lint vet vuln test service-test e2e build workflow-lint
-release-test:
-	$(TOOLS) run --rm frontend node --test /app/scripts/release.test.mjs
 infra-test:
 	$(TOOLS) run --rm frontend node --test /app/scripts/network-control.test.mjs /app/scripts/check-dependencies.test.mjs
 .PHONY: observe workflow-lint
@@ -49,6 +46,6 @@ workflow-lint:
 
 # Docker creates missing bind-mount parents as root. Keep the parent owned by
 # the caller so fresh checkouts can also create the host-side E2E control files.
-deps fmt fmt-check lint vet vuln test service-test e2e release-test infra-test dependency-check: | cache-dirs
+deps fmt fmt-check lint vet vuln test service-test e2e infra-test dependency-check: | cache-dirs
 cache-dirs:
 	mkdir -p .implementation/cache
