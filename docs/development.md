@@ -1,7 +1,17 @@
 # Development and checks
 
+For a Docker-free loop, install GNU Make, Go matching go.mod, Node 24 and npm.
+Run `make deps` after cloning or changing dependencies. Use `make fmt` to rewrite
+Go and frontend sources. Run `make check-local` for formatting checks, Go vet,
+frontend static checks and unit tests. Go tests run one package at a time and
+Vitest uses one worker. Database and browser suites stay in `make check`.
+
+For Docker-only development, `make check` installs container dependencies and
+runs the full suite. Use `make docker-deps` before individual container targets
+and `make docker-fmt` for container formatting.
+
 ```sh
-make deps          # lockfile installs and Go dependencies, in Docker
+make deps          # lockfile installs and Go dependencies on the host
 make fmt           # Go and frontend formatting
 make check         # formatting, lint, types, vet, audits, tests, production build
 make service-test  # fresh isolated PostgreSQL transaction and HTTP tests
@@ -28,7 +38,7 @@ disconnect the shared test origin.
 
 `dependency-check` rejects a Playwright package/lockfile/browser-image mismatch
 before browser setup. Update the exact npm version and `compose.test.yaml` image
-together. CI also rejects dependency files changed by `make deps`.
+together. CI also rejects dependency files changed by `make docker-deps`.
 
 TypeScript stays on 6.0.3 because the current SvelteKit, svelte-check and
 typescript-eslint peer requirements exclude TypeScript 7. The scoped minimatch

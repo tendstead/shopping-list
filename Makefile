@@ -1,11 +1,35 @@
 TOOLS = docker compose -p shopping-tools -f compose.tools.yaml
 .PHONY: deps fmt fmt-check lint vet vuln test service-test e2e build up down logs check dependency-check infra-test cache-dirs
+.PHONY: check-local docker-deps docker-fmt docker-check
 deps:
+	go mod download
+	npm --prefix web ci --prefer-offline --no-audit --no-fund
+
+fmt:
+	gofmt -w cmd internal
+	npm --prefix web run format
+
+# Keep the host suite sequential and independent of any configured database.
+check-local: export GOMAXPROCS = 2
+check-local:
+	@files=$$(gofmt -l cmd internal) && { test -z "$$files" || { echo "$$files"; exit 1; }; }
+	go vet ./cmd/... ./internal/...
+	DB_HOST= go test -p 1 ./cmd/... ./internal/...
+	node scripts/check-dependencies.mjs
+	node --test --test-concurrency=1 scripts/network-control.test.mjs scripts/check-dependencies.test.mjs
+	npm --prefix web run check
+	npm --prefix web run lint
+	npm --prefix web test -- --maxWorkers=1
+
+check: docker-deps
+	$(MAKE) docker-check
+
+docker-deps:
 	$(TOOLS) run --rm go go mod tidy
 	$(TOOLS) run --rm frontend npm ci --prefer-offline --no-audit --no-fund
 dependency-check:
 	$(TOOLS) run --rm frontend node /app/scripts/check-dependencies.mjs
-fmt:
+docker-fmt:
 	$(TOOLS) run --rm go gofmt -w cmd internal
 	$(TOOLS) run --rm frontend npm run format
 fmt-check:
@@ -35,7 +59,7 @@ down:
 	docker compose down
 logs:
 	docker compose logs -f --tail=100
-check: dependency-check fmt-check lint vet vuln test service-test e2e build workflow-lint
+docker-check: dependency-check fmt-check lint vet vuln test service-test e2e build workflow-lint
 infra-test:
 	$(TOOLS) run --rm frontend node --test /app/scripts/network-control.test.mjs /app/scripts/check-dependencies.test.mjs
 .PHONY: observe workflow-lint
@@ -46,6 +70,6 @@ workflow-lint:
 
 # Docker creates missing bind-mount parents as root. Keep the parent owned by
 # the caller so fresh checkouts can also create the host-side E2E control files.
-deps fmt fmt-check lint vet vuln test service-test e2e infra-test dependency-check: | cache-dirs
+docker-deps docker-fmt fmt-check lint vet vuln test service-test e2e infra-test dependency-check: | cache-dirs
 cache-dirs:
 	mkdir -p .implementation/cache
