@@ -1,11 +1,11 @@
-FROM node:26.13.1-alpine AS frontend
+FROM node:26.15.1-alpine AS frontend
 WORKDIR /src/web
 COPY web/package*.json ./
 RUN npm ci --no-audit --no-fund
 COPY web/ ./
 RUN npm run build
 
-FROM golang:1.27.4 AS backend
+FROM golang:1.27.5 AS backend
 WORKDIR /src
 COPY go.mod go.sum ./
 RUN go mod download

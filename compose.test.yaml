@@ -15,7 +15,7 @@ services:
     cpus: 2
     mem_limit: 2g
     memswap_limit: 2g
-    image: golang:1.27.4
+    image: golang:1.27.5
     working_dir: /app
     volumes: [".:/app:ro", "./.implementation/cache/go-mod:/go/pkg/mod", "./.implementation/cache/go-build:/root/.cache/go-build"]
     environment: {DB_HOST: postgres, DB_PORT: "5432", DB_USERNAME: shopping, DB_PASSWORD: test-only, DB_NAME: shopping, DB_SSL_MODE: disable}
@@ -55,7 +55,7 @@ services:
     cpus: 2
     mem_limit: 4g
     memswap_limit: 4g
-    image: mcr.microsoft.com/playwright:v1.65.2-noble
+    image: mcr.microsoft.com/playwright:v1.66.1-noble
     working_dir: /app/web
     volumes: [".:/app", "e2e-node:/app/web/node_modules", "tls-data:/certs:ro", "./.implementation/cache/npm:/root/.npm/_cacache"]
     environment: {BASE_URL: "https://shopping.test", CI: "true"}
