@@ -24,7 +24,7 @@ jobs:
           ref: ${{ github.sha }}
           persist-credentials: false
       - name: Verify the exact release commit without publishing credentials
-        run: make deps check
+        run: make check
   publish:
     needs: verify
     runs-on: ubuntu-latest
@@ -38,4 +38,4 @@ jobs:
           ref: ${{ github.sha }}
           persist-credentials: false
       - name: Publish container and GitHub release
-        uses: tendstead/build-tools/actions/ghcr-release@877f3eda1e58fb98c6b7838c660847b4d5ae9f3ef07302a6e8c81d50869b92e1
+        uses: tendstead/build-tools/actions/ghcr-release@54cebede90dd1991b9f68ca32db0796ea84569f05394d26960bb1ac2532fcce0

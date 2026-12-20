@@ -12,11 +12,12 @@ Together is a shared household shopping list with a Go backend, PostgreSQL, and 
 
 ## Build, Test, and Development Commands
 
-Build tools run in Docker containers.
+Use host tools for the local loop and Docker for full verification.
 
 - `cp .env.example .env && make up`: configure and start the app at `http://127.0.0.1:8080`.
 - `make down`: stop services while retaining database storage.
-- `make deps`: install frontend dependencies and tidy Go modules.
+- `make deps`: install locked frontend dependencies and download Go modules locally.
+- `make check-local`: run host static checks and unit tests without Docker.
 - `make fmt`: format Go and frontend files.
 - `make test`: run Go tests with race detection, Vitest, and test-infrastructure tests.
 - `make service-test`: exercise PostgreSQL transactions and HTTP behavior against an isolated database.

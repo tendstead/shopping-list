@@ -6,7 +6,7 @@ or adding a label never publishes a release. Only users with repository write
 access can dispatch workflows; protect the default branch and workflow changes
 with the repository's usual review rules.
 
-The workflow verifies the dispatch commit with `make deps check` in a read-only
+The workflow verifies the dispatch commit with `make check` in a read-only
 job. A separate job reserves an annotated `vX.Y.Z` Git tag, builds the Dockerfile
 for Linux AMD64, pushes `ghcr.io/<owner>/<repository>:X.Y.Z`, and creates a GitHub
 release containing the image digest and commit SHA. Repository names are

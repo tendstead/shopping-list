@@ -22,7 +22,7 @@ jobs:
           key: deps-${{ runner.os }}-${{ runner.arch }}-v1-${{ hashFiles('go.sum', 'web/package-lock.json', 'compose.tools.yaml', 'compose.test.yaml') }}
           restore-keys: deps-${{ runner.os }}-${{ runner.arch }}-v1-
       - name: Install container build dependencies
-        run: make deps
+        run: make docker-deps
       - name: Dependency alignment and unchanged lockfiles
         run: |
           make dependency-check
