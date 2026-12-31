@@ -42,3 +42,16 @@ receive live updates.
 The app is capped at 1 CPU/128 MiB and bundled PostgreSQL at 1 CPU/512 MiB.
 See the [resource budget table](docs/deployment.md#container-resource-budgets)
 for deployment requirements.
+
+### Optional private monitoring
+
+Set `TENDSTEAD_METRICS_ADDR` to an explicit loopback or private IP and port
+to serve Prometheus metrics at `/metrics` on a separate listener. Leave it
+unset to disable instrumentation. Use an address reachable only by the
+collector. This endpoint has no authentication. Do not expose it through
+the public proxy. Wildcard binds and hostnames are rejected.
+
+The shared Tendstead backend reports Go runtime metrics, active requests,
+HTTP status classes and request durations. Routes use registered patterns
+when available. Query strings and raw request paths are excluded. Listener
+failure logs a warning and leaves the application running.

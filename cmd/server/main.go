@@ -1,6 +1,8 @@
 package main
 
 import (
+	"github.com/tendstead/backend/metrics"
+
 	"context"
 	"embed"
 	"flag"
@@ -51,6 +53,8 @@ func main() {
 	api := httpapi.New(s, static)
 	defer api.Close()
 	server := &http.Server{Addr: ":8080", Handler: api.Handler(), ReadHeaderTimeout: 5 * time.Second, IdleTimeout: 60 * time.Second, MaxHeaderBytes: 1 << 16}
+	stopMetrics := metrics.Attach(server, os.Getenv("TENDSTEAD_METRICS_ADDR"))
+	defer stopMetrics()
 	shutdownDone := make(chan struct{})
 	go func() {
 		defer close(shutdownDone)
