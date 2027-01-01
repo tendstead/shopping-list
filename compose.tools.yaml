@@ -3,7 +3,7 @@ services:
     cpus: 2
     mem_limit: 2g
     memswap_limit: 2g
-    image: golang:1.27.4
+    image: golang:1.27.5
     working_dir: /app
     volumes: [".:/app", "./.implementation/cache/go-mod:/go/pkg/mod", "./.implementation/cache/go-build:/root/.cache/go-build"]
   frontend:
@@ -17,7 +17,7 @@ services:
     cpus: 2
     mem_limit: 2g
     memswap_limit: 2g
-    image: golangci/golangci-lint:v2.15.0
+    image: golangci/golangci-lint:v2.16.0
     working_dir: /app
     volumes: [".:/app", "./.implementation/cache/go-mod:/go/pkg/mod", "./.implementation/cache/go-build:/root/.cache/go-build", "./.implementation/cache/lint:/root/.cache/golangci-lint"]
 volumes:
